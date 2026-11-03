@@ -1,0 +1,60 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+.coverage
+.coveragexml
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+
+# ASP.NET Core / local configuration
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+# User Secrets
+**/secrets.json
+
+# Publish output
+publish/
+[ Pp]ublish/
+*.publishsettings
+
+# Runtime files
+*.pidb
+*.log
+
+# Database files and local development data
+*.mdf
+*.ndf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# JetBrains Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# Generated files
+GeneratedFiles/
+artifacts/

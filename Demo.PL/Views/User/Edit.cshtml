@@ -1,0 +1,35 @@
+﻿@model UserViewModel 
+
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+
+<h1>Edit User</h1>
+<form asp-action="Edit" method="post">
+        <div>
+           
+            <div class="form-group">
+        
+                <label class="col-form-label" asp-for="FName"></label>
+                <input asp-for="FName" class="form-control"  />
+            </div>
+        
+            <div class="form-group">
+                <label class="col-form-label" asp-for="LName"></label>
+                <input asp-for="LName" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="col-form-label" asp-for="PhoneNumber"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+            </div>
+        
+            <input type="submit" value="Create" class="btn btn-primary mt-3" /> | 
+            <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+
+</form>
+@section ValidationScriptSection
+{
+    <partial name ="_ValidationScriptsPartial" />
+}

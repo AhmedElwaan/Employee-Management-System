@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+@if(TempData["Message"] is not null)
+{
+    <div class ="alert alert-primary mt-3">
+    @TempData["Message"]
+    </div>
+
+
+}
+
+
+<h1 class="mb-4">Departments</h1>
+
+<a asp-controller="Department"
+   asp-action="Create"
+   class="btn btn-primary mb-3">
+    + Create New Department
+</a>
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(d => d.Code)</th>
+                    <th>@Html.DisplayNameFor(d => d.Name)</th>
+                    <th>@Html.DisplayNameFor(d => d.DateOfCreation)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var department in Model)
+                {
+                    <tr>
+                        <td>@department.Code</td>
+                        <td>@department.Name</td>
+                        <td>@department.DateOfCreation.ToShortDateString()</td>
+
+                       <partial name = "_buttonsPartialView" model = "@department.ID.ToString()"/>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-3">
+        <h5 class="mb-0">No departments found.</h5>
+    </div>
+}
